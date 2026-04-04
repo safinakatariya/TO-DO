@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:3001/tasks",
+  baseURL: "http://127.0.0.1:3000/tasks",
 });
 
 export const getTasks = () => API.get("/");

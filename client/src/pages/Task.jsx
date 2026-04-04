@@ -12,8 +12,13 @@ function Task() {
     const [filter, setFilter] = useState("All");
 
     const fetchTasks = async () => {
-        const res = await getTasks();
-        setTasks(res.data);
+        try {
+            const res = await getTasks();
+            setTasks(res.data);
+        } catch (err) {
+            console.error("Failed to fetch tasks:", err);
+        }
+
     };
 
     useEffect(() => {
