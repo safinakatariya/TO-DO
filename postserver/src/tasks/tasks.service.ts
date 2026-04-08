@@ -1,5 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { db } from 'src/db';
+import { CreateTaskDto } from './dto/create-tasks.dto';
+import { UpdateTaskDto } from './dto/update-tasks.dto';
 
 
 @Injectable()
@@ -9,15 +11,21 @@ export class TasksService {
         return res.rows;
     }
 
-    async addTasks(body: any) {
+    async addTask(body: CreateTaskDto) {
         const { title, priority } = body;
-        await db.query("insert into tasks(title, priority, completed) values ($1, $2, false)", [title, priority]);
 
-        return { message: "Task added successfully" };
+        await db.query(
+            `insert into tasks(title, priority) values ($1, $2)`,
+            [title, priority]
+        );
+
+        return { message: "Task Added Successfully" };
     }
 
-    async updateTasks(id: number, body: any) {
-        await db.query("update tasks set completed = $1 where id = $2", [body.completed, id]);
+    async updateTasks(id: number, body: UpdateTaskDto) {
+
+        await db.query(`update tasks set completed = $1,updated_at = CURRENT_TIMESTAMP 
+            where id = $2`, [body.completed, id]);
 
         return { message: "Task updated successfully" };
     }

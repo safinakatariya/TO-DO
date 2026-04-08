@@ -49,7 +49,7 @@ function Task() {
     const filteredTasks =
         filter === "All"
             ? tasks
-            : tasks.filter((t) => t.priority === filter);
+            : tasks.filter((t) => t.priority === filter.toLowerCase());
 
     const completedCount = tasks.filter(t => t.completed).length;
     const pendingCount = tasks.length - completedCount;

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 function TaskForm({ onAdd }) {
     const [title, setTitle] = useState("");
-    const [priority, setPriority] = useState("Low");
+    const [priority, setPriority] = useState("low");
 
     const handleSubmit = () => {
         if (!title) return;
@@ -10,7 +10,7 @@ function TaskForm({ onAdd }) {
         onAdd({ title, priority });
 
         setTitle("");
-        setPriority("Low");
+        setPriority("low");
     };
 
     return (
@@ -27,9 +27,9 @@ function TaskForm({ onAdd }) {
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
             >
-                <option>Low</option>
-                <option>Medium</option>
-                <option>High</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
             </select>
 
             <button className="btn btn-primary" onClick={handleSubmit}>ADD</button>
